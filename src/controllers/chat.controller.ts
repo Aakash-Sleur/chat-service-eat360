@@ -79,7 +79,6 @@ export async function getConversation(c: Context) {
     }
     
     const otherId = new mongoose.Types.ObjectId(otherUserId);
-    console.log(userId, otherId, "<---- user")
 
     // Find conversation between these two users
     let conversation = await Conversation.findOne({
@@ -99,7 +98,6 @@ export async function getConversation(c: Context) {
       })
       .lean(); // Return plain JS object for easier manipulation
 
-      console.log(conversation)
 
     // If conversation does not exist, create one
     if (!conversation) {
