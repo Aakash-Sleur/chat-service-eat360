@@ -45,7 +45,7 @@ const server = serve(
 // Attach Socket.IO to same server
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: process.env.CLIENT_URL,
     methods: ["GET", "POST"],
   },
   path: "/ws", // optional, for custom websocket path
